@@ -1,0 +1,14 @@
+version: 1
+project:
+  title: 量潮基础设施档案
+  description: 量潮基础设施档案
+  keywords: [基础设施, 档案]
+  authors:
+    - name: 量潮科技
+  toc:
+    - file: README.md
+    - file: quanttide-founder/suanjiayun.md
+site:
+  template: book-theme
+  options:
+    folders: true
