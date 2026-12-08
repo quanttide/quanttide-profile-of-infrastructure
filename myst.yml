@@ -8,7 +8,7 @@ project:
   toc:
     - file: README.md
     - file: quanttide-founder/suanjiayun.md
-    - file: quanttide-founder/api-gateway-config.md
+    - file: quanttide-tech/api-gateway-config.md
 site:
   template: book-theme
   options:
