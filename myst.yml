@@ -9,6 +9,8 @@ project:
     - file: README.md
     - file: quanttide-founder/suanjiayun.md
     - file: quanttide-tech/api-gateway-config.md
+    - file: quanttide-tech/app-deploy.md
+    - file: quanttide-tech/infra-notes.md
 site:
   template: book-theme
   options:
