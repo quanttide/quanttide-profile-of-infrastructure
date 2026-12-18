@@ -5,7 +5,7 @@
 
 ## 现状（CLI 核查，2026-12-18）
 
-- **NAS 服务已开通**：`DescribeFileSystems` 返回空列表——第一道闸已过，文件系统待 terraform 建
+- **文件系统已建成**：`quanttide-prod` 通用型-性能型 NFS，k / h 两挂载点 Active，白名单放行 VPC 网段——terraform 建于 quanttide-platform 根 IaC，随 OSS 桶同一套约定
 - **网络已按环境命名就位**：`quanttide-prod` VPC 带两个可用区交换机（k / h），与 NAS 挂载点的多可用区要求正好对上
 - **挂载前提具备**：prod 函数已按需落进该 VPC；无 ECS，计算侧只有函数计算
 
@@ -26,14 +26,14 @@
 
 ## 落地步骤
 
-1. 开通 NAS 服务（一次性行为，现状未开通）
-2. terraform 建文件系统 + 两个挂载点（两可用区交换机），与 OSS 桶同一套约定：`-target` 显式列、远程 state、outputs 记录文件系统与挂载点清单
+1. ~~开通 NAS 服务~~ 已过（2026-12-18）
+2. ~~terraform 建文件系统 + 两个挂载点~~ 已过（2026-12-18）：文件系统 Running，两挂载点 Active，outputs 记录清单
 3. VPC 内 prod 函数逐个配 NAS 挂载（安全组放行 NFS），随产品仓发布
 4. 按下节验证，验证完把实证回填本文
 
 ## 验证
 
-- 回读文件系统与挂载点：Status 全部 Running
+- 回读文件系统与挂载点：Status 全部 Running——已过（2026-12-18）
 - 两个函数各挂一个挂载点，一边写、另一边读得见——两可用区链路同时验
 - 挂载点在 VPC 外不可达（公网无路径）
 
