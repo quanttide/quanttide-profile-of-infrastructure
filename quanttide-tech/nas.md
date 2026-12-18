@@ -5,7 +5,7 @@
 
 ## 现状（CLI 核查，2026-12-18）
 
-- **NAS 服务未开通**：`DescribeFileSystems` 报 `User.Disabled`——开通服务是第一道闸
+- **NAS 服务已开通**：`DescribeFileSystems` 返回空列表——第一道闸已过，文件系统待 terraform 建
 - **网络已按环境命名就位**：`quanttide-prod` VPC 带两个可用区交换机（k / h），与 NAS 挂载点的多可用区要求正好对上
 - **挂载前提具备**：prod 函数已按需落进该 VPC；无 ECS，计算侧只有函数计算
 
