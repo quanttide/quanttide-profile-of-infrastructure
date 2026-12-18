@@ -11,6 +11,7 @@ project:
     - file: quanttide-tech/api-gateway-config.md
     - file: quanttide-tech/app-deploy.md
     - file: quanttide-tech/infra-notes.md
+    - file: quanttide-tech/nas.md
 site:
   template: book-theme
   options:
