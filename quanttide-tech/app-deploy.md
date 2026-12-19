@@ -280,6 +280,14 @@ for j in json.load(sys.stdin)['jobs']:
 4. **CI 触发**：每站独立 tag 前缀（`site/*`、`studio/*`）
 5. **CI 环境变量残留**：模板复制会带旧站 env（如 `PROVIDER_BASE_URL`/`AUTH_BASE_URL` 指向旧应用的 FC）——无鉴权应用可清理，不影响部署
 
+## 按需与常驻（2026-12-19 实证）
+
+- **FC 预留实例是显式的常驻成本**：`alicloud_fcv3_provision_config` 由 `fc_provisioned_instances` 控制；默认值不为 0 时，即使没有请求也会常驻计费。核对 Terraform 变量默认值，不用就设 `0`。
+- **FC 函数规格跟着默认值走**：默认 `fc_cpu = 2`、`fc_memory = 4096` 这类高配会放大常驻账单；按实际负载降到够用即可。
+- **Agent Sandbox 服务沙箱不能当常驻服务入口**：每次部署都会新建，旧实例不清理就叠费用；服务入口迁到 FC 按量函数，运行时沙箱按 Agent 创建与释放。
+- **止血三步不等于按需**：降配、缩短 TTL、清理旧实例只能减缓；真正零空闲要换成按量函数 + 无状态服务 + 运行时按需。
+- **镜像部署的两个坑**：关闭 provenance/sbom（FC 拒收 unknown/unknown 平台）；同一 tag 不重拉，用不可变 tag。
+
 ## 验证
 
 ```bash

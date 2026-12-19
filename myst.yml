@@ -12,6 +12,8 @@ project:
     - file: quanttide-tech/app-deploy.md
     - file: quanttide-tech/infra-notes.md
     - file: quanttide-tech/nas.md
+    - file: quanttide-tech/qtcloud-gitea.md
+    - file: quanttide-tech/qtcloud-pi.md
 site:
   template: book-theme
   options:
