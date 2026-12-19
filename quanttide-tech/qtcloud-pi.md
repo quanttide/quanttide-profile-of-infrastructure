@@ -47,11 +47,15 @@
 - 去掉服务沙箱流量令牌假设：FC 内网触发器不需要 `e2b-traffic-access-token`；
 - `workspace/changes` 与 `workspace/apply` 遇到 qtcloud-pi 的 404，返回明确的 `404 not_found`，并清掉会话记录里的 `AgentID`，由调用方重新初始化；
 - `sendMessage` 保留「Agent 过期重建并重试一次」；
-- 创建 Agent 冷启动超时默认上调，和 qtcloud-work FC 超时对齐；
+- 创建 Agent 冷启动超时默认上调到 180 秒，和 qtcloud-work FC 超时对齐；
 - 补充 Agent 过期与 404 语义测试。
 
-## 待办
+## 落地与验证
 
-- qtcloud-pi 迁 FC 按量函数、qtcloud-work 适配与两侧 alpha 版本发布。
+- qtcloud-pi provider 已迁到 FC 3.0 按量函数 `qtcloud-pi-prod`（0.5 vCPU / 512 MB / 300 秒，内网 HTTP 触发器，空闲缩容到 0），Terraform 管理函数、角色、触发器与 PrivateLink 终端节点；
+- `AgentManager` 无状态化：缓存未命中按 `agentId` 重连运行时沙箱，缺失统一 `404`；
+- qtcloud-work 已发布 `provider/v0.1.2-alpha.1`，`QTCLOUD_PI_BASE_URL` 指向 `https://qtcloud-pi-prod-<hash>.cn-hangzhou-vpc.fcapp.run`；
+- 端到端验证：经 qtcloud-work assistant 发送消息返回流式事件，随后释放会话成功；
+- 已清理旧 Agent Sandbox 服务沙箱与默认 VPC 的旧 PrivateLink 终端节点，平台 VPC 终端节点保留。
 
 （2026-12-19）
